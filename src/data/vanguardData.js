@@ -1,3 +1,4 @@
+import vanguardWebpImages from "./vanguardWebpImages.json";
 import vanguardLocalImages from "./vanguardLocalImages.json";
 import vanguardDownloadedImages from "./vanguardDownloadedImages.json";
 
@@ -23,6 +24,8 @@ if (import.meta.env.DEV && Array.isArray(vanguardDownloadedImages)) {
     LOCAL_IMAGE_PATHS.add(imagePath);
   }
 }
+
+const WEBP_IMAGE_PATHS = new Set(vanguardWebpImages);
 
 const cache = new Map();
 
@@ -80,6 +83,9 @@ export function resolveVanguardImage(
     return "";
   }
 
+  if (WEBP_IMAGE_PATHS.has(normalized)) {
+    return `${APP_BASE}vanguard-webp/${segments.map(encodeURIComponent).join("/")}.webp`;
+  }
   const isLocal = LOCAL_IMAGE_PATHS.has(normalized);
 
   if (!isLocal && !CONFIGURED_IMAGE_BASE) {
