@@ -1,6 +1,8 @@
+import { resolveSiteImage } from "../utils/siteImages";
 function CardImage({ card }) {
-  if (card.imageUrl) {
-    return <img src={card.imageUrl} alt={card.nameZh} />;
+  const image = resolveSiteImage(card.imageUrl, card.image, card.cardNo ? `/cards/${card.cardNo}.png` : "");
+  if (image) {
+    return <img src={image} alt={card.nameZh} />;
   }
 
   return (

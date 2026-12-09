@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../utils/siteImages";
 // src/components/CardModal.jsx
 
 import { useState } from "react";
@@ -243,10 +244,7 @@ function CardImageWithFallback({ card }) {
     cardNo ? `/cards/${cardNo}.jpg` : "",
     cardNo ? `/images/cards/${cardNo}.png` : "",
     cardNo ? `/images/cards/${cardNo}.jpg` : "",
-    cardNo
-      ? `https://tcg.movic.jp/harrypotter/card-management/storage/cards/${cardNo}`
-      : ""
-  ].filter(Boolean);
+  ].map((image) => resolveSiteImage(image)).filter(Boolean);
 
   const [imageIndex, setImageIndex] = useState(0);
   const currentImage = imageCandidates[imageIndex];

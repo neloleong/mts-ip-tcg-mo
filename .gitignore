@@ -53,3 +53,10 @@ src/data/cardModalRaw.html
 *.logdownloads/one-piece-tc/
 downloads/one-piece-tc-all/
 public/data/one-piece-tc/images/
+
+# Self-hosted image migration (original downloads stay outside deployments)
+downloads/self-hosted-images/
+image-migration-backups/
+!public/site-images/
+!public/site-images/**
+!src/data/selfHostedImages.json

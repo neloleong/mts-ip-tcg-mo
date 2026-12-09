@@ -1,37 +1,12 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 function safeText(value) {
   if (value === null || value === undefined) return "";
   return String(value).trim();
 }
 
 function getImageSrc(card) {
-  const imageUrl = safeText(card.imageUrl);
-  const imageFile = safeText(card.imageFile);
-
-  // Vercel / GitHub 部署時，優先使用官方圖片 URL
-  if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
-    return imageUrl;
-  }
-
-  // 本機有複製 images 時，才 fallback 到本地圖片
-  if (imageFile) {
-    const normalizedPath = imageFile.replace(/\\/g, "/");
-
-    if (normalizedPath.startsWith("/")) {
-      return normalizedPath;
-    }
-
-    if (normalizedPath.startsWith("data/")) {
-      return `/${normalizedPath}`;
-    }
-
-    if (normalizedPath.startsWith("images/")) {
-      return `/data/union-arena-jp/${normalizedPath}`;
-    }
-
-    return `/data/union-arena-jp/images/${normalizedPath.split("/").pop()}`;
-  }
-
-  return "";
+  // Legacy local filenames merge base and parallel artworks. Only verified URL mappings are safe.
+  return resolveSiteImage(card.imageUrl);
 }
 
 function DetailRow({ label, value }) {

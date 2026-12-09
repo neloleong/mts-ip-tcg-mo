@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../utils/siteImages";
 import vanguardWebpImages from "./vanguardWebpImages.json";
 import vanguardLocalImages from "./vanguardLocalImages.json";
 import vanguardDownloadedImages from "./vanguardDownloadedImages.json";
@@ -5,12 +6,6 @@ import vanguardDownloadedImages from "./vanguardDownloadedImages.json";
 const APP_BASE = import.meta.env.BASE_URL || "/";
 const DATA_BASE = `${APP_BASE}data/vanguard/`;
 const LOCAL_IMAGE_BASE = `${APP_BASE}vanguard-images`;
-
-const CONFIGURED_IMAGE_BASE = String(
-  import.meta.env.VITE_VANGUARD_ASSET_BASE_URL || ""
-)
-  .trim()
-  .replace(/\/+$/, "");
 
 // 保留原有已部署圖片清單。
 const LOCAL_IMAGE_PATHS = new Set(
@@ -86,15 +81,12 @@ export function resolveVanguardImage(
   if (WEBP_IMAGE_PATHS.has(normalized)) {
     return `${APP_BASE}vanguard-webp/${segments.map(encodeURIComponent).join("/")}.webp`;
   }
+  const migrated = resolveSiteImage(normalized, _historicalSourceUrl);
+  if (migrated) return migrated;
   const isLocal = LOCAL_IMAGE_PATHS.has(normalized);
 
-  if (!isLocal && !CONFIGURED_IMAGE_BASE) {
-    return "";
-  }
-
-  const base = isLocal
-    ? LOCAL_IMAGE_BASE
-    : CONFIGURED_IMAGE_BASE;
+  if (!isLocal) return resolveSiteImage(_historicalSourceUrl);
+  const base = LOCAL_IMAGE_BASE;
 
   return `${base}/${segments.map(encodeURIComponent).join("/")}`;
 }

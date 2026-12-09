@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "./siteImages";
 // src/utils/deckUtils.js
 
 export const MAIN_DECK_LIMIT = 50;
@@ -45,7 +46,7 @@ export function getCardCost(card) {
 }
 
 export function getCardImage(card) {
-  return card?.image || card?.imageUrl || card?.imageURL || "";
+  return resolveSiteImage(card?.image, card?.imageUrl, card?.imageURL, card?.cardNo ? `/cards/${card.cardNo}.png` : "");
 }
 
 export function isPartnerCard(card) {

@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect, useMemo, useState } from "react";
 import UnionArenaCardModal from "./UnionArenaCardModal";
 
@@ -31,32 +32,8 @@ function getInitialProductFilter() {
 }
 
 function getImageSrc(card) {
-  const imageUrl = safeText(card.imageUrl);
-  const imageFile = safeText(card.imageFile);
-
-  if (imageUrl && /^https?:\/\//i.test(imageUrl)) {
-    return imageUrl;
-  }
-
-  if (imageFile) {
-    const normalizedPath = imageFile.replace(/\\/g, "/");
-
-    if (normalizedPath.startsWith("/")) {
-      return normalizedPath;
-    }
-
-    if (normalizedPath.startsWith("data/")) {
-      return `/${normalizedPath}`;
-    }
-
-    if (normalizedPath.startsWith("images/")) {
-      return `/data/union-arena-jp/${normalizedPath}`;
-    }
-
-    return `/data/union-arena-jp/images/${normalizedPath.split("/").pop()}`;
-  }
-
-  return "";
+  // Legacy local filenames merge base and parallel artworks. Only verified URL mappings are safe.
+  return resolveSiteImage(card.imageUrl);
 }
 
 function buildOptions(cards, getter, defaultLabel = "全部") {

@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 import { sampleCards } from "../../data/cards";
 
 function HomePage({ setPage }) {
@@ -53,7 +54,7 @@ function HomePage({ setPage }) {
 
         <div className="latest-card-grid">
           {latestCards.map((card) => {
-            const imageSrc = card.image || card.imageUrl;
+            const imageSrc = resolveSiteImage(card.image, card.imageUrl);
 
             return (
               <button

@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect } from "react";
 
 function DetailRow({ label, value }) {
@@ -30,7 +31,7 @@ export default function OnePieceCardModal({ card, onClose }) {
 
   if (!card) return null;
 
-  const imageSrc = card.imageUrl || card.localImageUrl || "";
+  const imageSrc = resolveSiteImage(card.imageUrl, card.localImageUrl);
 
   return (
     <div className="op-modal-backdrop" onClick={onClose}>

@@ -31,23 +31,21 @@ export function VanguardState({ loading, error, retry, children }) {
   return children;
 }
 
-export function VanguardImage({ card, imagePath, imageUrl, available, alt, className = "", eager = false }) {
+export function VanguardImage({ card, imagePath, imageUrl: _imageUrl, available, alt, className = "", eager = false }) {
+  // An existing imageUrl could still point at the historical third-party host.
+  // Ignore it entirely. Assets must always resolve to our own location.
   const path = imagePath ?? card?.imagePath;
-  const original = imageUrl ?? card?.imageUrl;
-  const primary = resolveVanguardImage(path, original);
-  const source = safeUrl(original)?.replace(/^http:/, "https:");
-  const [current, setCurrent] = useState(primary || source || "");
+  const image = resolveVanguardImage(path);
   const [failed, setFailed] = useState(false);
-  const [fallbackUsed, setFallbackUsed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    setCurrent(primary || source || ""); setFailed(false); setFallbackUsed(false); setLoaded(false);
-  }, [primary, source]);
-  if (failed || !current || available === false || card?.hasImage === false) return <div className={`vg-image-placeholder ${className}`}><span aria-hidden="true">◇</span><small>暫無卡圖</small></div>;
-  return <div className={`vg-card-image vg-image-frame ${className}`}>{!loaded && <div className="vg-image-pending" aria-hidden="true"><span>◇</span><small>卡片圖片</small></div>}<img className={`vg-image-content ${loaded ? "loaded" : ""}`} src={current} alt={alt || card?.name || "先導者卡片"} loading={eager ? "eager" : "lazy"} decoding="async" onLoad={() => setLoaded(true)} onError={() => {
-    if (!fallbackUsed && source && source !== current) { setCurrent(source); setFallbackUsed(true); setLoaded(false); }
-    else setFailed(true);
-  }} /></div>;
+  useEffect(() => { setFailed(false); setLoaded(false); }, [image]);
+  if (failed || !image || available === false || card?.hasImage === false) {
+    return <div className={`vg-image-placeholder ${className}`}><span aria-hidden="true">◇</span><small>暫無卡圖</small></div>;
+  }
+  return <div className={`vg-card-image vg-image-frame ${className}`}>
+    {!loaded && <div className="vg-image-pending" aria-hidden="true"><span>◇</span><small>卡片圖片</small></div>}
+    <img className={`vg-image-content ${loaded ? "loaded" : ""}`} src={image} alt={alt || card?.name || "先導者卡片"} loading={eager ? "eager" : "lazy"} decoding="async" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+  </div>;
 }
 
 export function VanguardHeading({ eyebrow, title, children, aside }) {

@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect, useMemo, useState } from "react";
 import OnePieceCardModal from "./OnePieceCardModal";
 
@@ -369,7 +370,7 @@ export default function OnePieceCardListPage() {
         <>
           <section className="op-card-grid">
             {visibleCards.map((card) => {
-              const imageSrc = card.imageUrl || card.localImageUrl || "";
+              const imageSrc = resolveSiteImage(card.imageUrl, card.localImageUrl);
 
               return (
                 <button

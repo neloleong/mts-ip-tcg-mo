@@ -1,3 +1,4 @@
+import { resolveSiteImage } from "../../utils/siteImages";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { loadVanguardArticles, loadVanguardFeedback, resolveVanguardImage } from "../../data/vanguardData";
 import { formatNumber, safeUrl, useVanguardResource, VanguardHeading, VanguardPagination, VanguardState } from "./VanguardShared";
@@ -11,7 +12,7 @@ function ArticleImage({ src, alt }) {
   let url = src;
   if (url?.startsWith("assets/")) url = `https://${url.slice(7)}`;
   const mediaPath = url?.includes("vg-assets.yimieji.com/data/") ? url.split("vg-assets.yimieji.com/data/")[1] : "";
-  const resolved = mediaPath ? resolveVanguardImage(mediaPath,url) : safeUrl(url)?.replace(/^http:/,"https:");
+  const resolved = mediaPath ? resolveVanguardImage(mediaPath,url) : resolveSiteImage(url);
   if (!resolved || failed) return <span className="vg-article-missing-image">文章圖片尚未收錄{safeUrl(url) && <> · <a href={url} target="_blank" rel="noopener noreferrer">原始連結</a></>}</span>;
   return <img src={resolved} alt={alt || "文章圖片"} loading="lazy" onError={() => setFailed(true)} />;
 }
