@@ -1,3 +1,4 @@
+import { normalizeLocaleSearch } from "../../utils/localeSearch";
 import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect, useMemo, useState } from "react";
 import UnionArenaCardModal from "./UnionArenaCardModal";
@@ -11,7 +12,7 @@ function safeText(value) {
 }
 
 function normalizeCompare(value) {
-  return safeText(value).toLowerCase();
+  return normalizeLocaleSearch(value);
 }
 
 function getProductParamsFromHash() {
@@ -294,7 +295,7 @@ function UnionArenaCardListPage() {
   }, [productId, productOptions, urlProductParams]);
 
   const filteredCards = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
+    const q = normalizeLocaleSearch(keyword);
 
     return cards.filter((card) => {
       const searchText = [
@@ -323,7 +324,7 @@ function UnionArenaCardListPage() {
         .join(" ")
         .toLowerCase();
 
-      const matchKeyword = !q || searchText.includes(q);
+      const matchKeyword = !q || normalizeLocaleSearch(searchText).includes(q);
       const matchProduct = cardMatchesProduct(card, productId, urlProductParams);
       const matchRarity = rarity === ALL_VALUE || card.rarity === rarity;
 

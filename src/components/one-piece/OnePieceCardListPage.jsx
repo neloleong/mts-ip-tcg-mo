@@ -1,3 +1,4 @@
+import { normalizeLocaleSearch } from "../../utils/localeSearch";
 import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect, useMemo, useState } from "react";
 import OnePieceCardModal from "./OnePieceCardModal";
@@ -12,7 +13,7 @@ const EMPTY_PRODUCT_PARAMS = {
 };
 
 function normalizeText(value) {
-  return String(value || "").trim().toLowerCase();
+  return normalizeLocaleSearch(value);
 }
 
 function uniqueValues(cards, getter) {
@@ -204,7 +205,7 @@ export default function OnePieceCardListPage() {
   }, [cards]);
 
   const filteredCards = useMemo(() => {
-    const keyword = query.trim().toLowerCase();
+    const keyword = normalizeLocaleSearch(query);
 
     return cards.filter((card) => {
       const searchText = normalizeText(card.searchText);

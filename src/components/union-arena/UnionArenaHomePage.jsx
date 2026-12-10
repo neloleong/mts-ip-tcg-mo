@@ -1,162 +1,31 @@
-function UnionArenaHomePage({ navigate }) {
-  return (
-    <section className="page-section union-arena-home-page">
-      <div className="ua-home-hero">
-        <div className="ua-home-main">
-          <div className="section-heading">
-            <p className="eyebrow">UNION ARENA</p>
+import ThemeFeaturedCards from "../common/ThemeFeaturedCards";
 
-            <h1>UNION ARENA 日文版卡牌資料庫</h1>
+const BASE = "games/union-arena";
+const features = [
+  { code: "01 / CARDS", title: "卡牌搜尋", detail: "依作品、卡名、卡號、特徵、稀有度與效果精準查卡。", route: "cards", action: "查詢卡牌" },
+  { code: "02 / PRODUCTS", title: "商品情報", detail: "了解參戰作品、卡包系列、商品名稱及收錄卡片。", route: "products", action: "探索商品" },
+  { code: "03 / DECKS", title: "牌組整理", detail: "由卡牌資料出發，建立適合自己玩法的構築方向。", route: "decks", action: "前往牌組" },
+];
 
-            <p>
-              這裡整理 UNION ARENA 日文版卡牌資料、商品系列、卡牌圖片索引與搜尋篩選。
-              以玩家查詢、資料整理、收藏參考和社群交流為主要方向。
-            </p>
-          </div>
-
-          <div className="feature-grid ua-home-feature-grid">
-            <article className="feature-card">
-              <h2>卡牌列表</h2>
-              <p>
-                查看 UNION ARENA 日文版卡牌資料，可按商品、稀有度、卡牌編號、
-                名稱和關鍵字搜尋。
-              </p>
-              <button
-                type="button"
-                className="primary-btn"
-                onClick={() => navigate("games/union-arena/cards")}
-              >
-                查看卡牌
-              </button>
-            </article>
-
-            <article className="feature-card">
-              <h2>商品情報</h2>
-              <p>
-                整理 UNION ARENA 相關商品、系列資料和收錄資訊，
-                方便玩家查閱不同商品內容。
-              </p>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("games/union-arena/products")}
-              >
-                查看商品
-              </button>
-            </article>
-
-            <article className="feature-card">
-              <h2>新聞</h2>
-              <p>
-                用來整理 UNION ARENA 官方消息、商品更新、參戰作品公布和資料庫更新紀錄。
-              </p>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("games/union-arena/news")}
-              >
-                查看新聞
-              </button>
-            </article>
-
-            <article className="feature-card">
-              <h2>活動</h2>
-              <p>
-                之後可以整理官方活動、店鋪賽、交流會，以及不同地區的賽事情報。
-              </p>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("games/union-arena/events")}
-              >
-                查看活動
-              </button>
-            </article>
-
-            <article className="feature-card">
-              <h2>牌組</h2>
-              <p>
-                之後可以建立玩家牌組、作品主題牌組、入門牌組和收藏用卡組清單。
-              </p>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("games/union-arena/decks")}
-              >
-                查看牌組
-              </button>
-            </article>
-
-            <article className="feature-card">
-              <h2>關於本站</h2>
-              <p>
-                記錄 UNION ARENA 資料來源、整理方向、非官方聲明和未來接入資料庫的方向。
-              </p>
-              <button
-                type="button"
-                className="secondary-btn"
-                onClick={() => navigate("games/union-arena/about")}
-              >
-                關於資料庫
-              </button>
-            </article>
-          </div>
-        </div>
-
-        <aside className="ua-home-side-panel">
-          <div className="ua-home-side-panel-title">詳細検索</div>
-
-          <button
-            type="button"
-            className="ua-side-link"
-            onClick={() => navigate("games/union-arena/cards")}
-          >
-            カードリスト
-          </button>
-
-          <button
-            type="button"
-            className="ua-side-link"
-            onClick={() => navigate("games/union-arena/products")}
-          >
-            商品名
-          </button>
-
-          <button
-            type="button"
-            className="ua-side-link"
-            onClick={() => navigate("games/union-arena/news")}
-          >
-            ニュース
-          </button>
-
-          <button
-            type="button"
-            className="ua-side-link"
-            onClick={() => navigate("games/union-arena/events")}
-          >
-            イベント
-          </button>
-
-          <button
-            type="button"
-            className="ua-side-link"
-            onClick={() => navigate("games/union-arena/decks")}
-          >
-            デッキ
-          </button>
-
-          <button
-            type="button"
-            className="ua-side-search-btn"
-            onClick={() => navigate("games/union-arena/cards")}
-          >
-            検索する
-          </button>
-        </aside>
+export default function UnionArenaHomePage({ navigate }) {
+  const go = (segment) => navigate?.(`${BASE}/${segment}`);
+  return <div className="mt-hp-page mt-unified-home mt-unified-ua">
+    <section className="hero-section mt-hp-hero mt-unified-hero">
+      <div className="hero-copy mt-hp-copy">
+        <p className="mt-kicker">UNION ARENA · BATTLE ARCHIVE</p>
+        <h1>掌握對戰情報，<span>讓下一張卡成為王牌。</span></h1>
+        <p>統一的卡牌資料入口，提供繁體中文查詢、卡號比對、作品收錄與詳細效果。探索你喜歡的作品，為下一場對戰做好準備。</p>
+        <div className="hero-actions"><button type="button" className="primary-btn" onClick={() => go("cards")}>進入卡牌資料庫 ↗</button><button type="button" className="secondary-btn" onClick={() => go("products")}>查看商品情報</button></div>
+        <div className="mt-hp-meta"><span>◆ 作品與系列</span><span>◆ 卡號與稀有度</span><span>◆ 卡牌效果檢索</span></div>
       </div>
+      <div className="mt-home-art mt-home-art-ua" aria-hidden="true"><span className="mt-art-top">THE BATTLEFIELD</span><strong>U<span>/</span>A</strong><b>ARENA</b><small>TACTICS · CARDS · BATTLE</small></div>
     </section>
-  );
+    <section className="section-block mt-hp-samples mt-unified-samples">
+      <div className="section-heading"><span>THE COLLECTION</span><h2>精選對戰卡牌</h2><p>由本站已收錄、可顯示的卡圖挑選卡片，點擊後進入卡牌搜尋。</p></div>
+      <ThemeFeaturedCards game="ua" navigate={navigate} cardsRoute={`${BASE}/cards`} />
+    </section>
+    <section className="section-block mt-hp-features mt-unified-features"><div className="section-heading"><span>YOUR LIBRARY</span><h2>一站式對戰卡牌資料</h2></div>
+      <div className="info-grid">{features.map((item)=><button type="button" className="info-card" key={item.code} onClick={()=>go(item.route)}><span>{item.code}</span><h3>{item.title}</h3><p>{item.detail}</p><b>{item.action} ↗</b></button>)}</div>
+    </section>
+  </div>;
 }
-
-export default UnionArenaHomePage;

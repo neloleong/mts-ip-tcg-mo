@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { normalizeLocaleSearch } from "../../utils/localeSearch";
 import CardGrid from "../CardGrid";
 import CardModal from "../CardModal";
 import { rarities, seriesOptions, sampleCards } from "../../data/cards";
@@ -49,7 +50,7 @@ const EMPTY_PRODUCT_PARAMS = {
 };
 
 function normalizeText(value) {
-  return String(value || "").trim().toLowerCase();
+  return normalizeLocaleSearch(value);
 }
 
 function normalizeTags(value) {
@@ -359,7 +360,7 @@ function CardListPage() {
   }, [type, selectedTags, cost, mp, ap, dp, magicIcon, rarity, parallel]);
 
   const filteredCards = useMemo(() => {
-    const q = keyword.trim().toLowerCase();
+    const q = normalizeLocaleSearch(keyword);
 
     return cards.filter((card) => {
       const cardTags = Array.isArray(card.tags) ? card.tags : [];
@@ -384,7 +385,7 @@ function CardListPage() {
         .join(" ")
         .toLowerCase();
 
-      const matchKeyword = !q || searchableText.includes(q);
+      const matchKeyword = !q || normalizeLocaleSearch(searchableText).includes(q);
 
       const matchProduct =
         product === "all"

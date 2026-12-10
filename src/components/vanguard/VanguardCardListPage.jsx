@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { normalizeLocaleSearch } from "../../utils/localeSearch";
 import { loadVanguardCatalog } from "../../data/vanguardData";
 import VanguardCardModal from "./VanguardCardModal";
 import { asText, formatNumber, useVanguardResource, VanguardCardTile, VanguardHeading, VanguardPagination, VanguardState } from "./VanguardShared";
@@ -20,12 +21,12 @@ export default function VanguardCardListPage() {
   const cards = resource.data?.cards || [];
   const packs = resource.data?.packs || [];
   const closeCard = useCallback(() => setSelectedId(""), []);
-  useEffect(() => { const timer = setTimeout(() => setDeferredQuery(query.trim().toLocaleLowerCase()), 140); return () => clearTimeout(timer); }, [query]);
+  useEffect(() => { const timer = setTimeout(() => setDeferredQuery(normalizeLocaleSearch(query)), 140); return () => clearTimeout(timer); }, [query]);
   useEffect(() => {
     const onHash = () => { const params = getHashParams(); setFilters((old) => ({ ...old, pack: params.get("pack") || "" })); setSelectedId(params.get("card") || ""); setPage(1); };
     window.addEventListener("hashchange", onHash); return () => window.removeEventListener("hashchange", onHash);
   }, []);
-  const searchIndex = useMemo(() => cards.map((card) => [card.name, card.nameJp, card.number, card.effect].join(" ").toLocaleLowerCase()), [cards]);
+  const searchIndex = useMemo(() => cards.map((card) => normalizeLocaleSearch([card.name, card.nameJp, card.number, card.effect].join(" "))), [cards]);
   const options = useMemo(() => ({ series: values(cards, "series"), nation: values(cards,"nations"), clan: values(cards,"clans"), grade: values(cards,"grade"), rarity: values(cards,"rarity"), type: values(cards,"types") }), [cards]);
   const filtered = useMemo(() => cards.filter((card,index) => (!deferredQuery || searchIndex[index].includes(deferredQuery)) && includesValue(card.series,filters.series) && includesValue(card.nations,filters.nation) && includesValue(card.clans,filters.clan) && includesValue(card.grade,filters.grade) && includesValue(card.pack,filters.pack) && includesValue(card.rarity,filters.rarity) && includesValue(card.types,filters.type)), [cards,searchIndex,deferredQuery,filters]);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));

@@ -1,3 +1,4 @@
+import { normalizeLocaleSearch } from "../../utils/localeSearch";
 import { resolveSiteImage } from "../../utils/siteImages";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { loadVanguardArticles, loadVanguardFeedback, resolveVanguardImage } from "../../data/vanguardData";
@@ -58,13 +59,13 @@ export default function VanguardRulesPage() {
   const articles = articlesResource.data || [];
   const feedback = feedbackResource.data || [];
   const filteredArticles = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase();
-    return articles.filter((article) => (!category || article.category === category) && (!q || [article.title,article.text].join(" ").toLocaleLowerCase().includes(q)));
+    const q = normalizeLocaleSearch(query);
+    return articles.filter((article) => (!category || article.category === category) && (!q || normalizeLocaleSearch([article.title,article.text].join(" ")).includes(q)));
   },[articles,query,category]);
   const selectedArticle = articles.find((article) => article.id === selectedId) || filteredArticles[0];
   const filteredFeedback = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase();
-    return feedback.filter((item) => (!q || [item.id,item.nick,item.content,item.last_reply].join(" ").toLocaleLowerCase().includes(q)) && (!feedbackStatus || (feedbackStatus === "answered" ? Boolean(item.last_reply) : !item.last_reply)));
+    const q = normalizeLocaleSearch(query);
+    return feedback.filter((item) => (!q || normalizeLocaleSearch([item.id,item.nick,item.content,item.last_reply].join(" ")).includes(q)) && (!feedbackStatus || (feedbackStatus === "answered" ? Boolean(item.last_reply) : !item.last_reply)));
   },[feedback,query,feedbackStatus]);
   const pages = Math.max(1,Math.ceil(filteredFeedback.length / 20));
   const currentPage = Math.min(page,pages);

@@ -1,0 +1,160 @@
+/* MTS CARD UNIVERSE / v1.2 — identical layout rhythm, four independent identities.
+   This stylesheet does not alter data, card image URLs or existing search logic. */
+.app-shell .mt-unified-home {width:100%;max-width:1180px;margin:0 auto;padding:22px 0 64px;min-width:0;}
+.app-shell .mt-unified-home .mt-unified-hero,
+.app-shell .mt-unified-home .mt-hp-hero {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(245px,.82fr);align-items:center;gap:clamp(24px,4vw,66px);min-height:505px;margin:0;padding:clamp(26px,5vw,62px);position:relative;overflow:hidden;isolation:isolate;border-radius:20px;}
+.app-shell .mt-unified-home .mt-hp-copy {max-width:680px;position:relative;z-index:2;}
+.app-shell .mt-unified-home .mt-hp-copy .mt-kicker {font-size:.77rem;font-weight:850;letter-spacing:.16em;margin:0 0 20px;}
+.app-shell .mt-unified-home .mt-hp-copy h1 {font-size:clamp(2.25rem,4.15vw,4.8rem);line-height:1.13;letter-spacing:-.045em;font-weight:900;margin:0 0 22px;}
+.app-shell .mt-unified-home .mt-hp-copy h1 span {display:block;}
+.app-shell .mt-unified-home .mt-hp-copy>p:not(.mt-kicker) {max-width:630px;font-size:1rem;line-height:1.87;margin:0;}
+.app-shell .mt-unified-home .hero-actions {display:flex;flex-wrap:wrap;gap:12px;margin:29px 0 0;}
+.app-shell .mt-unified-home .hero-actions :is(.primary-btn,.secondary-btn) {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:49px;padding:12px 22px;font-weight:850;font-size:.94rem;cursor:pointer;transition:transform .16s,filter .16s;border-radius:7px;}
+.app-shell .mt-unified-home .hero-actions button:hover {transform:translateY(-2px);filter:brightness(1.08);}
+.app-shell .mt-unified-home .mt-hp-meta {display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:27px;font-size:.79rem;font-weight:750;line-height:1.55;}
+.app-shell .mt-unified-home :is(.mt-hp-samples,.mt-hp-features) {width:100%;padding:42px 0 6px;}
+.app-shell .mt-unified-home .section-heading {margin:0 0 24px;display:block;text-align:left;}
+.app-shell .mt-unified-home .section-heading>span {display:block;letter-spacing:.17em;font-size:.72rem;font-weight:950;margin-bottom:9px;}
+.app-shell .mt-unified-home .section-heading h2 {margin:0;font-size:clamp(1.55rem,2.4vw,2.35rem);line-height:1.3;letter-spacing:-.035em;}
+.app-shell .mt-unified-home .section-heading p {margin:10px 0 0;line-height:1.7;font-size:.91rem;}
+.app-shell .mt-unified-home .latest-card-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;}
+.app-shell .mt-unified-home .latest-card-item {padding:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;border-radius:12px;text-align:left;cursor:pointer;transition:transform .18s,box-shadow .18s;}
+.app-shell .mt-unified-home .latest-card-item:hover {transform:translateY(-5px);}
+.app-shell .mt-unified-home .latest-card-image {width:100%;aspect-ratio:0.71;display:grid;place-items:center;overflow:hidden;padding:7px;}
+.app-shell .mt-unified-home .latest-card-image>img {display:block;width:100%;height:100%;object-fit:contain;}
+.app-shell .mt-unified-home .latest-card-info {display:grid;gap:7px;padding:12px 11px 14px;}
+.app-shell .mt-unified-home .latest-card-info strong {font-size:.85rem;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em;overflow-wrap:anywhere;}
+.app-shell .mt-unified-home .latest-card-info>span {font-size:.7rem;line-height:1.3;overflow-wrap:anywhere;opacity:.77;}
+.app-shell .mt-unified-home .info-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;}
+.app-shell .mt-unified-home .info-card {display:flex;flex-direction:column;gap:10px;min-height:205px;text-align:left;padding:25px;border-radius:15px;cursor:pointer;transition:transform .18s,box-shadow .18s;}
+.app-shell .mt-unified-home .info-card:hover {transform:translateY(-4px);}
+.app-shell .mt-unified-home .info-card>span {font-size:.73rem;font-weight:900;letter-spacing:.11em;}
+.app-shell .mt-unified-home .info-card h3 {margin:0;font-size:1.35rem;line-height:1.3;}
+.app-shell .mt-unified-home .info-card p {margin:0;line-height:1.75;font-size:.88rem;flex:1;}
+.app-shell .mt-unified-home .info-card b {font-size:.83rem;}
+.mt-unified-empty {min-height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border:1px dashed currentColor;border-radius:12px;padding:24px;text-align:center;opacity:.8;}
+.mt-unified-empty button {padding:12px 20px;}
+.mt-home-art {justify-self:center;align-self:center;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,340px);aspect-ratio: .82;min-height:280px;isolation:isolate;overflow:hidden;text-align:center;}
+.mt-home-art .mt-art-top {font-size:.67rem;letter-spacing:.22em;font-weight:800;opacity:.78;}
+.mt-home-art>strong {font-size:clamp(5rem,8vw,8.6rem);line-height:1.06;font-weight:950;letter-spacing:-.12em;}
+.mt-home-art>b {font-size:clamp(1.4rem,2.6vw,2.35rem);letter-spacing:.10em;line-height:1.2;}
+.mt-home-art>small {font-size:.64rem;letter-spacing:.12em;margin-top:18px;opacity:.75;}
+/* Harry Potter — preserve antique navy / gold colours and book artwork. */
+.hp-theme .mt-unified-hp .mt-hp-hero {border:1px solid rgba(228,196,142,.38);background:radial-gradient(ellipse at 76% 40%,rgba(171,128,67,.15),transparent 46%),#0e1e35;}
+.hp-theme .mt-unified-hp .latest-card-item {background:#14263d;color:#f8f1e6;border:1px solid rgba(222,188,126,.25);}
+/* UNION ARENA — same structure, angular red/black identity. */
+.union-arena-theme .mt-unified-ua .mt-hp-hero {background:radial-gradient(ellipse at 78% 35%,rgba(249,73,87,.18),transparent 50%),repeating-linear-gradient(-40deg,transparent 0 70px,rgba(255,255,255,.023) 71px 72px),#111622;border:1px solid #6c2731;border-left:5px solid #fa5162;box-shadow:0 22px 52px rgba(3,4,8,.33);}
+.union-arena-theme .mt-unified-ua .mt-hp-copy h1 {color:#f8f9ff;}.union-arena-theme .mt-unified-ua .mt-hp-copy h1 span {color:#ff616f;}
+.union-arena-theme .mt-unified-ua .mt-hp-copy .mt-kicker {color:#ff8995;}
+.union-arena-theme .mt-unified-ua .mt-hp-copy>p:not(.mt-kicker),.union-arena-theme .mt-unified-ua .mt-hp-meta {color:#c5cad6;}
+.union-arena-theme .mt-unified-ua .hero-actions .primary-btn {background:#e93f55;border:1px solid #e93f55;color:#fff;}
+.union-arena-theme .mt-unified-ua .hero-actions .secondary-btn {background:transparent;border:1px solid #888a98;color:#f9f7f8;}
+.union-arena-theme .mt-unified-ua .section-heading h2 {color:#fff;}.union-arena-theme .mt-unified-ua .section-heading>span {color:#fc6475;}.union-arena-theme .mt-unified-ua .section-heading p {color:#c4cad8;}
+.union-arena-theme .mt-unified-ua .latest-card-item,.union-arena-theme .mt-unified-ua .info-card {background:#1b2130;color:#f8f8fa;border:1px solid #464452;box-shadow:0 12px 30px rgba(0,0,0,.2);}
+.union-arena-theme .mt-unified-ua .latest-card-image {background:#0d121d;}.union-arena-theme .mt-unified-ua .info-card h3 {color:#fff;}.union-arena-theme .mt-unified-ua .info-card p {color:#b4c0d1;}.union-arena-theme .mt-unified-ua .info-card :is(span,b) {color:#ff6d79;}
+.mt-home-art-ua {color:#fc5969;border:2px solid #fc5969;background:linear-gradient(145deg,#23212c,#100f16);clip-path:polygon(0 0,93% 0,100% 7%,100% 100%,7% 100%,0 93%);box-shadow:inset 0 0 0 9px rgba(253,73,88,.09);}
+.mt-home-art-ua:before {content:"";position:absolute;inset:20px;border:1px solid rgba(255,111,130,.22);background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(255,70,89,.05) 20px 21px);z-index:-1;}
+.mt-home-art-ua>strong span {color:#fff;font-size:.65em;}.mt-home-art-ua>b {color:#fff;}
+/* ONE PIECE — navy / aged parchment with nautical diagram. */
+.one-piece-theme .mt-unified-op .mt-hp-hero {background:radial-gradient(circle at 80% 49%,rgba(214,180,116,.25),transparent 48%),repeating-linear-gradient(0deg,transparent 0 43px,rgba(244,226,188,.027) 44px 45px),#123650;border:3px double #c2a16e;box-shadow:0 22px 52px rgba(27,48,70,.22);}
+.one-piece-theme .mt-unified-op .mt-hp-copy h1 {color:#fff5dc;}.one-piece-theme .mt-unified-op .mt-hp-copy h1 span {color:#e9c286;}
+.one-piece-theme .mt-unified-op .mt-hp-copy .mt-kicker {color:#f1cf94;}.one-piece-theme .mt-unified-op .mt-hp-copy>p:not(.mt-kicker),.one-piece-theme .mt-unified-op .mt-hp-meta {color:#d7e2e8;}
+.one-piece-theme .mt-unified-op .hero-actions .primary-btn {background:#e9c287;border:1px solid #e9c287;color:#173a51;}.one-piece-theme .mt-unified-op .hero-actions .secondary-btn {background:transparent;border:1px solid #d7b880;color:#fff4df;}
+.one-piece-theme .mt-unified-op .section-heading h2 {color:#193e59;}.one-piece-theme .mt-unified-op .section-heading>span {color:#95692b;}.one-piece-theme .mt-unified-op .section-heading p {color:#4c6476;}
+.one-piece-theme .mt-unified-op .latest-card-item,.one-piece-theme .mt-unified-op .info-card {background:#fff9ea;color:#203f51;border:1px solid #c7b58e;box-shadow:0 10px 28px rgba(24,54,80,.1);}
+.one-piece-theme .mt-unified-op .latest-card-image {background:#f0e3c9;}.one-piece-theme .mt-unified-op .info-card h3 {color:#173d55;}.one-piece-theme .mt-unified-op .info-card p {color:#526474;}.one-piece-theme .mt-unified-op .info-card :is(span,b) {color:#936f3d;}
+.mt-home-art-op {background:radial-gradient(circle,#1e5572,#0a2c45);border:5px double #d8b783;border-radius:50%;aspect-ratio:1;min-height:0;width:min(100%,300px);color:#dcb77b;box-shadow:inset 0 0 0 21px rgba(231,190,119,.05),0 0 0 12px rgba(216,183,127,.05);}
+.mt-home-art-op:before,.mt-home-art-op:after {content:"";position:absolute;width:77%;height:1px;background:rgba(239,205,151,.3);transform:rotate(45deg);}.mt-home-art-op:after {transform:rotate(-45deg);}
+.mt-home-art-op>strong {font-size:7rem;}.mt-home-art-op>b {font-size:1.3rem;}
+/* Vanguard — indigo / holographic cyan. */
+.vanguard-theme .mt-unified-vg .mt-hp-hero {background:radial-gradient(ellipse at 80% 45%,rgba(69,219,237,.18),transparent 48%),repeating-linear-gradient(90deg,transparent 0 48px,rgba(179,182,255,.025) 49px 50px),#171a40;border:1px solid #515ca0;box-shadow:0 22px 58px rgba(10,10,30,.35);}
+.vanguard-theme .mt-unified-vg .mt-hp-copy h1 {color:#f9f7ff;}.vanguard-theme .mt-unified-vg .mt-hp-copy h1 span {color:#8ce8ef;}
+.vanguard-theme .mt-unified-vg .mt-hp-copy .mt-kicker {color:#9da8ff;}.vanguard-theme .mt-unified-vg .mt-hp-copy>p:not(.mt-kicker),.vanguard-theme .mt-unified-vg .mt-hp-meta {color:#cbd0ed;}
+.vanguard-theme .mt-unified-vg .hero-actions .primary-btn {background:#8beaf0;border:1px solid #8beaf0;color:#162147;}.vanguard-theme .mt-unified-vg .hero-actions .secondary-btn {background:transparent;border:1px solid #7c8fce;color:#f4f6ff;}
+.vanguard-theme .mt-unified-vg .section-heading h2 {color:#faf8ff;}.vanguard-theme .mt-unified-vg .section-heading>span {color:#8beaf0;}.vanguard-theme .mt-unified-vg .section-heading p {color:#c0cae8;}
+.vanguard-theme .mt-unified-vg .latest-card-item,.vanguard-theme .mt-unified-vg .info-card {background:#23264e;color:#f6f7ff;border:1px solid rgba(142,170,244,.38);box-shadow:0 12px 28px rgba(4,3,26,.22);}
+.vanguard-theme .mt-unified-vg .latest-card-image {background:#111631;}.vanguard-theme .mt-unified-vg .info-card h3 {color:#fff;}.vanguard-theme .mt-unified-vg .info-card p {color:#bfcae8;}.vanguard-theme .mt-unified-vg .info-card :is(span,b) {color:#8beaf0;}
+.vanguard-theme .mt-unified-vg .latest-card-image :is(.vg-card-image,.vg-image-frame) {width:100%;height:100%;max-width:none;max-height:none;}
+.vanguard-theme .mt-unified-vg .latest-card-image img {width:100%;height:100%;object-fit:contain;}
+.vanguard-theme .mt-unified-vg .latest-card-image .vg-image-pending {position:absolute;inset:0;display:grid;place-items:center;}
+.mt-home-art-vg {border:1px solid #82dce6;color:#93e8ef;background:radial-gradient(circle,rgba(67,174,222,.18),transparent 65%),#151937;border-radius:20px;box-shadow:0 0 0 13px rgba(142,148,249,.045),inset 0 0 60px rgba(77,185,229,.08);}
+.mt-home-art-vg:before,.mt-home-art-vg:after {content:"";position:absolute;inset:20px;border:1px dashed rgba(131,227,244,.23);border-radius:50%;z-index:-1;}.mt-home-art-vg:after {inset:55px;border-style:solid;}
+.mt-home-art-vg>b {color:#fff;letter-spacing:.18em;}
+/* Information architecture parity on all four databases: heading, filters, grid, modal. */
+.app-shell :is(.page-section.card-list-page,.union-arena-card-list-page,.op-card-list-page,.vg-page:has(.vg-filter-panel)) {max-width:1180px;margin-left:auto;margin-right:auto;}
+.app-shell :is(.official-filter-panel,.ua-card-search-panel,.op-filter-panel,.vg-filter-panel) {border-radius:14px;padding:clamp(18px,2.4vw,28px);margin-bottom:24px;}
+.app-shell :is(.tcg-card,.ua-card,.op-card-tile,.vg-card-tile) {transition:transform .18s,box-shadow .18s;}
+.app-shell :is(.tcg-card,.ua-card,.op-card-tile,.vg-card-tile):hover {transform:translateY(-4px);}
+.app-shell :is(.hp-card-modal,.ua-card-modal,.op-modal-panel,.vg-modal-panel) {border-radius:16px;}
+@media (max-width:1120px) {.app-shell .mt-unified-home .latest-card-grid {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (max-width:760px) {
+  .app-shell .mt-unified-home {padding:12px 0 42px;}
+  .app-shell .mt-unified-home .mt-hp-hero {grid-template-columns:minmax(0,1fr);min-height:0;padding:29px 24px;gap:24px;}
+  .app-shell .mt-unified-home .mt-hp-copy h1 {font-size:clamp(2rem,8vw,3rem);}
+  .app-shell .mt-unified-home :is(.mt-hp-samples,.mt-hp-features) {padding:34px 0 3px;}
+  .app-shell .mt-unified-home .info-grid {grid-template-columns:1fr;gap:12px;}
+  .app-shell .mt-unified-home .info-card {min-height:145px;padding:20px;}
+  .app-shell .mt-unified-home .mt-home-art {width:min(220px,100%);min-height:210px;aspect-ratio:1;}
+  .app-shell .mt-unified-home .mt-home-art>strong {font-size:5rem;}
+}
+@media (max-width:480px) {
+  .app-shell .mt-unified-home .latest-card-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .app-shell .mt-unified-home .hero-actions {display:grid;}
+  .app-shell .mt-unified-home .hero-actions :is(.primary-btn,.secondary-btn) {width:100%;}
+  .app-shell .mt-unified-home .mt-hp-meta {gap:8px 12px;}
+}
+
+/* v1.2.1 — safe Vanguard compatibility when local VanguardHomePage.jsx differs.
+   Preserves the current component and restyles/reorders existing semantic sections
+   to follow the Harry Potter visual rhythm, without altering data or click handlers. */
+.vanguard-theme .vg-page.vg-home:not(.mt-unified-vg) {
+  display:flex;flex-direction:column;gap:0;width:100%;max-width:1180px;
+  margin:0 auto;padding:22px 0 64px;min-width:0;
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero {
+  order:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(245px,.82fr);
+  align-items:center;gap:clamp(24px,4vw,66px);min-height:505px;
+  margin:0;padding:clamp(26px,5vw,62px);border-radius:20px;
+  border:1px solid #515ca0;background:radial-gradient(ellipse at 80% 45%,rgba(69,219,237,.18),transparent 48%),#171a40;
+  box-shadow:0 22px 58px rgba(10,10,30,.35);isolation:isolate;
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero-copy {position:relative;z-index:2;max-width:680px;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero h1 {font-size:clamp(2.25rem,4.15vw,4.8rem);line-height:1.13;letter-spacing:-.045em;margin:0 0 22px;color:#f9f7ff;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero h1 em {color:#8ce8ef;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero-copy>p:not(.vg-eyebrow) {line-height:1.87;color:#cbd0ed;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero .vg-actions {display:flex;flex-wrap:wrap;gap:12px;margin:29px 0 0;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero .vg-button {min-height:49px;padding:12px 22px;border-radius:7px;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero-art {min-width:0;width:100%;max-width:370px;justify-self:center;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-section {
+  order:1;margin:0;padding:42px 0 6px;width:100%;
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-card {
+  min-width:0;display:flex;flex-direction:column;text-align:left;padding:10px;gap:8px;
+  border-radius:12px;background:#23264e;color:#f6f7ff;border:1px solid rgba(142,170,244,.38);
+  transition:transform .18s,box-shadow .18s;
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-card:hover {transform:translateY(-5px);}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-card .vg-card-image {aspect-ratio:.71;max-width:100%;width:100%;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-feature-links {
+  order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;
+  margin:0;padding:42px 0 6px;
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-feature-links>button {
+  min-width:0;min-height:205px;padding:25px;border-radius:15px;text-align:left;
+  background:#23264e;color:#f6f7ff;border:1px solid rgba(142,170,244,.38);
+}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-stat-grid {order:3;}
+.vanguard-theme .vg-home:not(.mt-unified-vg) .vg-source-note {order:4;}
+@media(max-width:1120px) {
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:760px) {
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-hero {grid-template-columns:minmax(0,1fr);min-height:0;gap:24px;padding:29px 24px;}
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-feature-links {grid-template-columns:1fr;}
+}
+@media(max-width:480px) {
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-featured-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-actions {display:grid;}
+ .vanguard-theme .vg-home:not(.mt-unified-vg) .vg-actions .vg-button {width:100%;}
+}
