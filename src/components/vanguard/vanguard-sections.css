@@ -1,0 +1,30 @@
+/* Vanguard: seven common navigation categories, original indigo/cyan identity. */
+.vanguard-theme .vg-unified-section {width:min(1180px,100%);margin:0 auto;padding:22px 0 72px;}
+.vanguard-theme .vg-unified-intro {position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(143,164,246,.34);border-left:5px solid #7ee7ed;border-radius:20px;min-height:300px;padding:clamp(26px,5vw,62px);background:radial-gradient(circle at 84% 26%,rgba(79,212,234,.19),transparent 37%),repeating-linear-gradient(90deg,transparent 0 55px,rgba(255,255,255,.018) 56px 57px),#161a3e;color:#f4f7ff;box-shadow:0 24px 48px rgba(9,11,38,.26);}
+.vanguard-theme .vg-unified-intro:after {content:"V";font:900 clamp(9rem,24vw,21rem)/1 system-ui;position:absolute;right:3%;bottom:-20%;color:rgba(132,227,245,.07);z-index:-1;pointer-events:none;}
+.vanguard-theme .vg-unified-kicker {font-weight:850;letter-spacing:.2em;font-size:.72rem;color:#97ebfa;margin:0 0 18px;}
+.vanguard-theme .vg-unified-intro h1 {font-size:clamp(2.2rem,5vw,4.1rem);line-height:1.12;letter-spacing:-.045em;color:#f8faff;margin:0 0 18px;}
+.vanguard-theme .vg-unified-intro p:not(.vg-unified-kicker) {font-size:1rem;line-height:1.8;color:#d0d7f4;max-width:710px;margin:0;}
+.vanguard-theme .vg-unified-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+.vanguard-theme .vg-unified-actions button,.vanguard-theme .vg-unified-news-card button,.vanguard-theme .vg-unified-status-grid button,.vanguard-theme .vg-unified-load-more {border:1px solid #7de4e9;background:#86e5ee;color:#192247;padding:11px 20px;border-radius:9px;font-size:.88rem;font-weight:850;cursor:pointer;transition:filter .16s,transform .16s;}
+.vanguard-theme .vg-unified-actions button:hover,.vanguard-theme .vg-unified-news-card button:hover,.vanguard-theme .vg-unified-status-grid button:hover,.vanguard-theme .vg-unified-load-more:hover {filter:brightness(1.1);transform:translateY(-2px);}
+.vanguard-theme .vg-unified-actions .vg-unified-secondary {background:transparent;color:#f0f4ff;border-color:#7789c5;}
+.vanguard-theme .vg-unified-content {padding:42px 0 10px;}
+.vanguard-theme .vg-unified-heading {display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px;}
+.vanguard-theme .vg-unified-heading span,.vanguard-theme .vg-unified-news-meta,.vanguard-theme .vg-unified-status-grid article>span {font-weight:850;font-size:.7rem;letter-spacing:.12em;color:#9eaff6;}
+.vanguard-theme .vg-unified-heading h2 {margin:8px 0 0;color:#f8faff;font-size:clamp(1.5rem,2.5vw,2.3rem);}
+.vanguard-theme .vg-unified-counter {white-space:nowrap;}
+.vanguard-theme .vg-unified-search {display:flex;flex-direction:column;gap:10px;color:#d7dcff;font-size:.84rem;font-weight:700;margin-bottom:22px;}
+.vanguard-theme .vg-unified-search input {width:100%;max-width:570px;border:1px solid #5f6ba6;border-radius:10px;background:#1c2350;color:#fff;padding:13px 15px;}
+.vanguard-theme .vg-unified-news-grid,.vanguard-theme .vg-unified-status-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.vanguard-theme .vg-unified-news-card,.vanguard-theme .vg-unified-status-grid article {min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:25px;border:1px solid rgba(125,148,219,.33);background:#1a2147;color:#e5eafc;border-radius:14px;box-shadow:0 16px 33px rgba(4,7,27,.14);}
+.vanguard-theme .vg-unified-news-meta {display:flex;justify-content:space-between;width:100%;gap:10px;flex-wrap:wrap;}
+.vanguard-theme .vg-unified-news-meta time {color:#bac4eb;font-size:.72rem;letter-spacing:0;}
+.vanguard-theme .vg-unified-news-card h3,.vanguard-theme .vg-unified-status-grid h3 {margin:0;color:#f9faff;font-size:1.2rem;line-height:1.4;}
+.vanguard-theme .vg-unified-news-card p,.vanguard-theme .vg-unified-status-grid p {margin:0;color:#c5cde9;line-height:1.75;font-size:.88rem;flex:1;overflow-wrap:anywhere;}
+.vanguard-theme .vg-unified-news-card button,.vanguard-theme .vg-unified-status-grid button {margin-top:auto;font-size:.8rem;padding:9px 13px;}
+.vanguard-theme .vg-unified-empty {padding:42px 28px;text-align:center;border:1px dashed #6777bb;border-radius:13px;color:#d1d8f6;}
+.vanguard-theme .vg-unified-load-more {display:block;margin:26px auto 0;}
+.vanguard-theme .vg-unified-note {margin:22px 0 0;font-size:.84rem;line-height:1.8;color:#b9c7e9;}
+@media(max-width:900px){.vanguard-theme .vg-unified-news-grid,.vanguard-theme .vg-unified-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:650px){.vanguard-theme .vg-unified-section{padding:15px 0 45px;}.vanguard-theme .vg-unified-intro{padding:26px 22px;min-height:auto;}.vanguard-theme .vg-unified-news-grid,.vanguard-theme .vg-unified-status-grid{grid-template-columns:1fr;}.vanguard-theme .vg-unified-heading{align-items:start;flex-direction:column;}.vanguard-theme .vg-unified-intro:after{font-size:12rem;}}

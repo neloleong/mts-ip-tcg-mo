@@ -3,7 +3,7 @@ import { useVanguardResource, VanguardState, VanguardImage, VG_BASE } from "./Va
 
 const features = [
   { code: "01 / CARDS", title: "卡牌搜尋", detail: "依卡名、卡號、系列、國家與能力快速檢索。", route: "cards", action: "查詢卡牌" },
-  { code: "02 / PRODUCTS", title: "卡包目錄", detail: "查閱無印、G、V、D 系列等已整理卡包資訊。", route: "products", action: "探索卡包" },
+  { code: "02 / PRODUCTS", title: "商品情報", detail: "查閱無印、G、V、D 系列等已整理卡包資訊。", route: "products", action: "探索卡包" },
   { code: "03 / RULES", title: "規則與問答", detail: "閱讀歷史文章、規則說明與公開問答存檔。", route: "rules", action: "前往規則" },
 ];
 
@@ -17,7 +17,7 @@ export default function VanguardHomePage({ navigate }) {
         <p className="mt-kicker">CARDFIGHT!! VANGUARD · CARD ARCHIVE</p>
         <h1>啟動你的先導者，<span>探索下一張關鍵卡。</span></h1>
         <p>整合歷代先導者卡片、效果、卡包及規則資料。透過繁體中文查詢與精準篩選，打造屬於你的卡牌知識庫。</p>
-        <div className="hero-actions"><button type="button" className="primary-btn" onClick={() => go("cards")}>進入卡牌資料庫 ↗</button><button type="button" className="secondary-btn" onClick={() => go("products")}>查看卡包目錄</button></div>
+        <div className="hero-actions"><button type="button" className="primary-btn" onClick={() => go("cards")}>進入卡牌資料庫 ↗</button><button type="button" className="secondary-btn" onClick={() => go("products")}>查看商品情報</button></div>
         <div className="mt-hp-meta"><span>◇ 卡牌與效果</span><span>◇ 歷代系列</span><span>◇ 規則與問答</span></div>
       </div>
       <div className="mt-home-art mt-home-art-vg" aria-hidden="true"><span className="mt-art-top">UNIT LINK ESTABLISHED</span><strong>V</strong><b>VANGUARD</b><small>SCAN · SELECT · RIDE</small></div>

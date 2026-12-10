@@ -32,6 +32,9 @@ import OnePieceAboutPage from "./components/one-piece/OnePieceAboutPage";
 import VanguardHomePage from "./components/vanguard/VanguardHomePage";
 import VanguardCardListPage from "./components/vanguard/VanguardCardListPage";
 import VanguardProductPage from "./components/vanguard/VanguardProductPage";
+import VanguardNewsPage from "./components/vanguard/VanguardNewsPage";
+import VanguardEventPage from "./components/vanguard/VanguardEventPage";
+import VanguardDeckPage from "./components/vanguard/VanguardDeckPage";
 import VanguardRulesPage from "./components/vanguard/VanguardRulesPage";
 import VanguardAboutPage from "./components/vanguard/VanguardAboutPage";
 
@@ -73,6 +76,9 @@ const ROUTES = {
   VANGUARD_HOME: VG_BASE,
   VANGUARD_CARDS: `${VG_BASE}/cards`,
   VANGUARD_PRODUCTS: `${VG_BASE}/products`,
+  VANGUARD_NEWS: `${VG_BASE}/news`,
+  VANGUARD_EVENTS: `${VG_BASE}/events`,
+  VANGUARD_DECKS: `${VG_BASE}/decks`,
   VANGUARD_RULES: `${VG_BASE}/rules`,
   VANGUARD_ABOUT: `${VG_BASE}/about`
 };
@@ -111,6 +117,9 @@ const legacyPageMap = {
   "s/vanguard": ROUTES.VANGUARD_HOME,
   "s/vanguard/cards": ROUTES.VANGUARD_CARDS,
   "s/vanguard/products": ROUTES.VANGUARD_PRODUCTS,
+  "s/vanguard/news": ROUTES.VANGUARD_NEWS,
+  "s/vanguard/events": ROUTES.VANGUARD_EVENTS,
+  "s/vanguard/decks": ROUTES.VANGUARD_DECKS,
   "s/vanguard/rules": ROUTES.VANGUARD_RULES,
   "s/vanguard/about": ROUTES.VANGUARD_ABOUT
 };
@@ -145,7 +154,10 @@ const pageTitles = {
 
   [ROUTES.VANGUARD_HOME]: "先導者 Vanguard",
   [ROUTES.VANGUARD_CARDS]: "先導者卡牌搜尋",
-  [ROUTES.VANGUARD_PRODUCTS]: "先導者卡包目錄",
+  [ROUTES.VANGUARD_PRODUCTS]: "先導者商品情報",
+  [ROUTES.VANGUARD_NEWS]: "先導者最新消息及歷史公告",
+  [ROUTES.VANGUARD_EVENTS]: "先導者活動資訊",
+  [ROUTES.VANGUARD_DECKS]: "先導者牌組整理",
   [ROUTES.VANGUARD_RULES]: "先導者規則與問答",
   [ROUTES.VANGUARD_ABOUT]: "關於先導者資料庫"
 };
@@ -292,6 +304,9 @@ function App() {
       [ROUTES.VANGUARD_HOME]: <VanguardHomePage navigate={navigate} />,
       [ROUTES.VANGUARD_CARDS]: <VanguardCardListPage />,
       [ROUTES.VANGUARD_PRODUCTS]: <VanguardProductPage navigate={navigate} />,
+      [ROUTES.VANGUARD_NEWS]: <VanguardNewsPage navigate={navigate} />,
+      [ROUTES.VANGUARD_EVENTS]: <VanguardEventPage navigate={navigate} />,
+      [ROUTES.VANGUARD_DECKS]: <VanguardDeckPage navigate={navigate} />,
       [ROUTES.VANGUARD_RULES]: <VanguardRulesPage />,
       [ROUTES.VANGUARD_ABOUT]: <VanguardAboutPage />
     };

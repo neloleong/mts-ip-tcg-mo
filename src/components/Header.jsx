@@ -43,8 +43,10 @@ const gameNavItems = {
   [VG_BASE]: [
     { id: VG_BASE, label: "遊戲首頁" },
     { id: `${VG_BASE}/cards`, label: "卡牌資料庫" },
-    { id: `${VG_BASE}/products`, label: "卡包目錄" },
-    { id: `${VG_BASE}/rules`, label: "規則與問答" },
+    { id: `${VG_BASE}/products`, label: "商品情報" },
+    { id: `${VG_BASE}/news`, label: "最新消息" },
+    { id: `${VG_BASE}/events`, label: "活動資訊" },
+    { id: `${VG_BASE}/decks`, label: "牌組整理" },
     { id: `${VG_BASE}/about`, label: "關於資料庫" },
   ],
 };
