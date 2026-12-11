@@ -1,0 +1,50 @@
+/* V1.3: scoped exclusively to the UA card list. */
+.union-arena-theme .union-arena-card-list-page .ua-card-search-panel {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.union-arena-theme .union-arena-card-list-page .ua-keyword-field {
+  grid-column: 1 / -1;
+}
+.union-arena-theme .union-arena-card-list-page .ua-card-search-panel label {
+  min-width: 0;
+}
+.union-arena-theme .union-arena-card-list-page .ua-card-search-panel label > span {
+  color: #f1f4fa;
+}
+.union-arena-theme .union-arena-card-list-page .ua-keyword-field small {
+  color: #c8d1e2;
+  line-height: 1.6;
+}
+.union-arena-theme .union-arena-card-list-page .ua-filter-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.union-arena-theme .union-arena-card-list-page .ua-filter-actions button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 10px 16px;
+  white-space: nowrap;
+  writing-mode: horizontal-tb;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.union-arena-theme .union-arena-card-list-page .ua-active-product-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 850px) {
+  .union-arena-theme .union-arena-card-list-page .ua-card-search-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .union-arena-theme .union-arena-card-list-page .ua-card-search-panel { grid-template-columns: minmax(0,1fr); padding: 14px; }
+}

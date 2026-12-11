@@ -1,10 +1,13 @@
 import { normalizeLocaleSearch } from "../../utils/localeSearch";
+import { buildUnionArenaIndex, toUASearchTokens, matchUnionArenaIndex, shouldClearLinkedProductScope, stripUnionArenaProductParams, resolveUAProduct, uaRenderKey } from "../../utils/unionArenaSearch";
 import { resolveSiteImage } from "../../utils/siteImages";
 import { useEffect, useMemo, useState } from "react";
 import UnionArenaCardModal from "./UnionArenaCardModal";
+import "./UnionArenaCardListPage.v13.css";
 
 const CARD_DATA_URL = "/data/union-arena-jp/cards.zh.json";
 const ALL_VALUE = "all";
+const PAGE_SIZE = 60;
 
 function safeText(value) {
   if (value === null || value === undefined) return "";
@@ -71,9 +74,7 @@ function buildProductOptions(cards) {
       map.set(id, label);
     }
 
-    if (card.productCode && !map.has(card.productCode)) {
-      map.set(card.productCode, label);
-    }
+
   });
 
   return [
@@ -86,6 +87,7 @@ function buildProductOptions(cards) {
 
 function normalizeCard(row, index) {
   return {
+    renderKey: uaRenderKey(row, index),
     id: safeText(row.id) || safeText(row.cardNo) || `ua-card-${index}`,
 
     productId: safeText(row.productId || row.product_id || row.product || row.seriesId),
@@ -133,52 +135,9 @@ function normalizeCard(row, index) {
   };
 }
 
-function cardMatchesProduct(card, selectedProduct, urlProductParams) {
+function cardMatchesProduct(card, selectedProduct) {
   if (selectedProduct === ALL_VALUE) return true;
-
-  const selected = normalizeCompare(selectedProduct);
-
-  const candidates = [
-    card.productId,
-    card.productCode,
-    card.productNameJp,
-    card.productNameZh,
-    urlProductParams.product,
-    urlProductParams.code,
-    urlProductParams.name
-  ]
-    .map(normalizeCompare)
-    .filter(Boolean);
-
-  if (candidates.includes(selected)) {
-    return true;
-  }
-
-  const urlCandidates = [
-    urlProductParams.product,
-    urlProductParams.code,
-    urlProductParams.name
-  ]
-    .map(normalizeCompare)
-    .filter(Boolean);
-
-  const cardCandidates = [
-    card.productId,
-    card.productCode,
-    card.productNameJp,
-    card.productNameZh
-  ]
-    .map(normalizeCompare)
-    .filter(Boolean);
-
-  return urlCandidates.some((urlValue) =>
-    cardCandidates.some(
-      (cardValue) =>
-        cardValue === urlValue ||
-        cardValue.includes(urlValue) ||
-        urlValue.includes(cardValue)
-    )
-  );
+  return (card.productId || card.productCode || card.productNameZh || card.productNameJp) === selectedProduct;
 }
 
 function UnionArenaCardListPage() {
@@ -187,6 +146,10 @@ function UnionArenaCardListPage() {
   const [loadError, setLoadError] = useState("");
 
   const [keyword, setKeyword] = useState("");
+  const [appliedKeyword, setAppliedKeyword] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  // MTS-UA-SCOPE-FIX-v1.2: auto-release deep-linked product only on free-text search.
+  const [productScopeFromLink, setProductScopeFromLink] = useState(() => getInitialProductFilter() !== ALL_VALUE);
   const [productId, setProductId] = useState(getInitialProductFilter);
   const [urlProductParams, setUrlProductParams] = useState(getProductParamsFromHash);
   const [rarity, setRarity] = useState(ALL_VALUE);
@@ -245,6 +208,7 @@ function UnionArenaCardListPage() {
       const nextParams = getProductParamsFromHash();
       setUrlProductParams(nextParams);
       setProductId(nextParams.product || nextParams.code || nextParams.name || ALL_VALUE);
+      setProductScopeFromLink(Boolean(nextParams.product || nextParams.code || nextParams.name));
     }
 
     window.addEventListener("hashchange", handleHashProductChange);
@@ -255,6 +219,11 @@ function UnionArenaCardListPage() {
   }, []);
 
   const productOptions = useMemo(() => buildProductOptions(cards), [cards]);
+
+  const canonicalProduct = useMemo(() => {
+    if (productId === ALL_VALUE) return ALL_VALUE;
+    return resolveUAProduct(cards, productId, productScopeFromLink ? urlProductParams : {}, normalizeCompare);
+  }, [cards, productId, productScopeFromLink, urlProductParams]);
 
   const rarityOptions = useMemo(
     () => buildOptions(cards, (card) => card.rarity, "全部稀有度"),
@@ -284,7 +253,7 @@ function UnionArenaCardListPage() {
   const activeProductLabel = useMemo(() => {
     if (productId === ALL_VALUE) return "";
 
-    const matchedOption = productOptions.find((item) => item.value === productId);
+    const matchedOption = productOptions.find((item) => item.value === canonicalProduct);
     return (
       matchedOption?.label ||
       urlProductParams.name ||
@@ -292,40 +261,17 @@ function UnionArenaCardListPage() {
       urlProductParams.product ||
       productId
     );
-  }, [productId, productOptions, urlProductParams]);
+  }, [productId, canonicalProduct, productOptions, urlProductParams]);
 
+  // Search once against a precomputed card index, not on every render.
+  const searchIndex = useMemo(() => buildUnionArenaIndex(cards, normalizeLocaleSearch), [cards]);
   const filteredCards = useMemo(() => {
-    const q = normalizeLocaleSearch(keyword);
+    const queryTokens = toUASearchTokens(normalizeLocaleSearch(appliedKeyword));
 
-    return cards.filter((card) => {
-      const searchText = [
-        card.searchText,
-        card.cardNo,
-        card.cardCode,
-        card.productCode,
-        card.productId,
-        card.productNameJp,
-        card.productNameZh,
-        card.nameJp,
-        card.nameKanaJp,
-        card.nameZh,
-        card.rarity,
-        card.cardTypeJp,
-        card.cardTypeZh,
-        card.colorJp,
-        card.colorZh,
-        card.featureJp,
-        card.featureZh,
-        card.effectJp,
-        card.effectZh,
-        card.triggerJp,
-        card.triggerZh
-      ]
-        .join(" ")
-        .toLowerCase();
+    return cards.filter((card, index) => {
 
-      const matchKeyword = !q || normalizeLocaleSearch(searchText).includes(q);
-      const matchProduct = cardMatchesProduct(card, productId, urlProductParams);
+      const matchKeyword = matchUnionArenaIndex(searchIndex[index], queryTokens);
+      const matchProduct = cardMatchesProduct(card, canonicalProduct);
       const matchRarity = rarity === ALL_VALUE || card.rarity === rarity;
 
       const currentType = card.cardTypeZh || card.cardTypeJp;
@@ -342,10 +288,36 @@ function UnionArenaCardListPage() {
         matchFeature
       );
     });
-  }, [cards, keyword, productId, urlProductParams, rarity, cardType, feature]);
+  }, [cards, searchIndex, appliedKeyword, canonicalProduct, rarity, cardType, feature]);
+
+  // Typing applies after a short debounce; the Search button / Enter applies immediately.
+  useEffect(() => {
+    const timer = setTimeout(() => setAppliedKeyword(keyword.trim()), 150);
+    return () => clearTimeout(timer);
+  }, [keyword]);
+  useEffect(() => { setVisibleCount(PAGE_SIZE); setSelectedCard(null); }, [appliedKeyword, productId, urlProductParams, rarity, cardType, feature]);
+
+  // Strip product deep-link parameters without a hashchange/scroll-to-top.
+  function releaseProductHashScope() {
+    const currentHash = window.location.hash;
+    const nextHash = stripUnionArenaProductParams(currentHash);
+    if (nextHash !== currentHash) {
+      window.history.replaceState(window.history.state, "",
+        window.location.pathname + window.location.search + nextHash);
+    }
+  }
+
+  function clearProductScope() {
+    setProductId(ALL_VALUE);
+    setUrlProductParams({product:"", code:"", name:""});
+    setProductScopeFromLink(false);
+    releaseProductHashScope();
+  }
 
   function resetFilters() {
     setKeyword("");
+    setAppliedKeyword("");
+    setProductScopeFromLink(false);
     setProductId(ALL_VALUE);
     setUrlProductParams({
       product: "",
@@ -356,9 +328,7 @@ function UnionArenaCardListPage() {
     setCardType(ALL_VALUE);
     setFeature(ALL_VALUE);
 
-    if (window.location.hash.includes("?")) {
-      window.location.hash = "/games/union-arena/cards";
-    }
+    releaseProductHashScope();
   }
 
   return (
@@ -375,8 +345,8 @@ function UnionArenaCardListPage() {
       {activeProductLabel && (
         <div className="result-bar ua-active-product-bar">
           <strong>目前商品：{activeProductLabel}</strong>
-          <button type="button" className="secondary-btn" onClick={resetFilters}>
-            查看全部卡牌
+          <button type="button" className="secondary-btn" onClick={clearProductScope}>
+            在全部商品中搜尋
           </button>
         </div>
       )}
@@ -386,16 +356,29 @@ function UnionArenaCardListPage() {
           <span>關鍵字搜尋</span>
           <input
             value={keyword}
-            onChange={(event) => setKeyword(event.target.value)}
+            onChange={(event) => {
+              const text = event.target.value;
+              setKeyword(text);
+              // A product link must never silently limit a new global search.
+              if (shouldClearLinkedProductScope(text, productScopeFromLink)) clearProductScope();
+            }}
+            onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); setAppliedKeyword(keyword.trim()); } }}
             placeholder="輸入卡名、卡號、商品、效果文字、特徵..."
           />
+          <small>輸入即搜尋，支援繁／簡中文、日文、部分卡號及多個關鍵字。
+            {productId !== ALL_VALUE
+              ? ` 目前範圍：${activeProductLabel}（${productScopeFromLink ? "輸入搜尋字時會自動切換至全部商品" : "只搜尋所選商品"}）。`
+              : ` 目前搜尋全部商品，共 ${cards.length.toLocaleString("zh-Hant")} 張卡牌。`}
+          </small>
         </label>
 
         <label>
           <span>商品</span>
           <select
-            value={productId}
+            value={canonicalProduct || ""}
             onChange={(event) => {
+              setProductScopeFromLink(false);
+              releaseProductHashScope();
               setProductId(event.target.value);
               setUrlProductParams({
                 product: event.target.value,
@@ -404,6 +387,7 @@ function UnionArenaCardListPage() {
               });
             }}
           >
+            {!canonicalProduct && <option value="" disabled>找不到指定商品</option>}
             {productOptions.map((item) => (
               <option key={item.value} value={item.value}>
                 {item.label}
@@ -455,7 +439,7 @@ function UnionArenaCardListPage() {
         </label>
 
         <div className="ua-filter-actions">
-          <button type="button" className="primary-btn">
+          <button type="button" className="primary-btn" onClick={() => setAppliedKeyword(keyword.trim())}>
             搜尋
           </button>
 
@@ -466,6 +450,11 @@ function UnionArenaCardListPage() {
           >
             重設
           </button>
+          {productId !== ALL_VALUE && (
+            <button type="button" className="secondary-btn" onClick={clearProductScope}>
+              搜尋全部商品
+            </button>
+          )}
         </div>
       </div>
 
@@ -484,18 +473,28 @@ function UnionArenaCardListPage() {
 
       {!loading && !loadError && (
         <div className="result-bar">
-          <strong>搜尋結果：{filteredCards.length} 張</strong>
+          <strong aria-live="polite">搜尋結果：{filteredCards.length} 張（資料庫共 {cards.length.toLocaleString("zh-Hant")} 張）</strong>
+        </div>
+      )}
+
+      {!loading && !loadError && filteredCards.length === 0 && (
+        <div className="notice-box warning" role="status">
+          <strong>沒有符合條件的卡牌</strong>
+          <p>搜尋會同時套用商品、稀有度、類型及特徵。請嘗試較短的字詞，或清除篩選條件。</p>
+          <button type="button" className="secondary-btn" onClick={resetFilters}>清除全部條件</button>
         </div>
       )}
 
       <div className="ua-card-grid ua-card-grid-rich">
-        {filteredCards.map((card) => {
+        {filteredCards.slice(0, visibleCount).map((card) => {
           const imageSrc = getImageSrc(card);
 
           return (
             <article
               className="ua-card"
-              key={card.id}
+              data-ua-card-no={card.cardNo}
+              data-ua-product={card.productCode}
+              key={card.renderKey}
               onClick={() => setSelectedCard(card)}
             >
               <div className="ua-card-image">
@@ -506,7 +505,7 @@ function UnionArenaCardListPage() {
                     loading="lazy"
                   />
                 ) : (
-                  <span>No Image</span>
+                  <span>暫無圖片</span>
                 )}
               </div>
 
@@ -555,6 +554,15 @@ function UnionArenaCardListPage() {
           );
         })}
       </div>
+
+      {!loading && !loadError && filteredCards.length > visibleCount && (
+        <div style={{display:"flex",justifyContent:"center",padding:"24px 0"}}>
+          <button type="button" className="secondary-btn" onClick={() => setVisibleCount(n => n + PAGE_SIZE)}>
+            顯示更多卡牌（{Math.min(visibleCount, filteredCards.length)} / {filteredCards.length}）
+          </button>
+        </div>
+      )}
+
 
       {selectedCard && (
         <UnionArenaCardModal
